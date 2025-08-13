@@ -1,10 +1,12 @@
 #include <vector>
 #include <iostream>
+#include <string>
 #include <queue>
 #include <set>
 #include <iomanip>
 #include <chrono>
 #include <string>
+#include <windows.h>
 using namespace std;
 
 class Mancala {
@@ -27,10 +29,9 @@ private:
         CAPTURE = 0,
         AVALANCHE = 1
     };
-    //my VSCode terminal doesn't support these special characters:
-    //vector<string> char_key = {"╭", "╮", "╯", "╰", "┼", "├", "┴", "┤", "┬", "│", "─", "#"};
-    //so I used these uglier ones instead:
-    vector<string> char_key = {"+", "+", "+", "+", "+", "+", "+", "+", "+", "|", "-", "#"};
+
+    vector<string> char_key = {"╭", "╮", "╯", "╰", "┼", "├", "┴", "┤", "┬", "│", "─", "#"};
+    //vector<string> char_key = {"+", "+", "+", "+", "+", "+", "+", "+", "+", "|", "-", "#"};
 
     int board_size;
     int game_mode; //0 for capture, 1 for avalanche
@@ -122,6 +123,9 @@ Index of the Mancala board:
 */
 
 int main() {
+    SetConsoleOutputCP(CP_UTF8);
+    clear_screen();
+
     const int game_mode = 1; //0 for capture, 1 for avalanche
     const int board_size = 6;
     const int num_start_rocks = 4; 
@@ -538,7 +542,13 @@ void Mancala::set_display_board() {
 }
 
 string Mancala::set_to_width(string a) {
-    string output_string(cup_display_width + 2, a[0]);
+    if (a.size() == 1) {
+        return string(cup_display_width + 2, a[0]);
+    }
+    string output_string;
+    for (int i = 0; i < cup_display_width + 2; ++i) {
+        output_string += a;
+    }
     return output_string;
 }
 
